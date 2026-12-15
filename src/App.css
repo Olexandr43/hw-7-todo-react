@@ -1,0 +1,367 @@
+/* Стилі компонентів застосунку — класи збережено з HTML-версії (BEM). */
+
+.todo-app {
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Header */
+
+.todo-app__header {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: white;
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.todo-app__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.todo-app__subtitle {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+/* Statistics */
+
+.todo-app__stats {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat__value {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.stat__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Input */
+
+.todo-app__input-section {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.input-group {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.input-group__input {
+  flex: 1;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.input-group__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.input-group__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input-group__button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+}
+
+.input-group__button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.input-group__button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Filters */
+
+.todo-app__filters {
+  display: flex;
+  padding: var(--spacing-md);
+  gap: var(--spacing-xs);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.filter {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.filter:hover {
+  background-color: var(--color-border);
+}
+
+.filter--active {
+  color: var(--color-primary);
+  background-color: rgba(74, 144, 226, 0.1);
+  font-weight: 600;
+}
+
+.filter:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Task list */
+
+.todo-app__task-list {
+  list-style: none;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task:hover {
+  background-color: var(--color-background);
+}
+
+.task--completed {
+  background-color: var(--color-completed-bg);
+}
+
+.task--completed .task__text {
+  text-decoration: line-through;
+  color: var(--color-completed-text);
+}
+
+.task__checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: var(--spacing-md);
+  cursor: pointer;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.task__checkbox:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.task__text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.task__text--editing {
+  flex: 1;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  margin-right: var(--spacing-sm);
+}
+
+.task__text--editing:focus {
+  outline: none;
+}
+
+.task__delete {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  color: var(--color-danger);
+  background-color: transparent;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task__delete:hover {
+  color: white;
+  background-color: var(--color-danger);
+}
+
+.task__delete:focus {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* Empty state */
+
+.todo-app__empty-state {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.empty-state__icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-state__message {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-state__hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Bulk actions */
+
+.todo-app__bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.bulk-action {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  font-family: inherit;
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+}
+
+.bulk-action--complete {
+  background-color: var(--color-success);
+}
+
+.bulk-action--complete:hover {
+  background-color: var(--color-success-hover);
+}
+
+.bulk-action--active {
+  background-color: var(--color-secondary);
+}
+
+.bulk-action--active:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.bulk-action--clear {
+  background-color: var(--color-danger);
+}
+
+.bulk-action--clear:hover {
+  background-color: var(--color-danger-hover);
+}
+
+.bulk-action:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.bulk-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error */
+
+.todo-app__error {
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  display: none;
+}
+
+.todo-app__error--visible {
+  display: block;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  body {
+    padding: var(--spacing-sm);
+  }
+
+  .todo-app__header {
+    padding: var(--spacing-lg);
+  }
+
+  .todo-app__input-section {
+    padding: var(--spacing-md);
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group__button {
+    width: 100%;
+  }
+
+  .todo-app__stats {
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .todo-app__bulk-actions {
+    flex-direction: column;
+  }
+
+  .bulk-action {
+    width: 100%;
+  }
+}
